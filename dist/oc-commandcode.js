@@ -8396,28 +8396,8 @@ var Resolved = durable({
 var Event16 = { Updated: Updated12, Resolved, Definitions: inventory(Updated12, Resolved) };
 // src/catalog.json
 var catalog_default = {
-  commandCodeVersion: "1.88.5",
+  commandCodeVersion: "1.93.5",
   models: [
-    {
-      id: "reflection/beam:free",
-      name: "Beam 1.0",
-      context: 1048576,
-      vision: false,
-      efforts: [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      output: 131072,
-      cost: {
-        input: 0,
-        output: 0,
-        cache_read: 0,
-        cache_write: 0
-      }
-    },
     {
       id: "claude-fable-5",
       name: "Claude Fable 5",
@@ -8456,6 +8436,26 @@ var catalog_default = {
         cache_read: 0.25,
         cache_write: 12.5,
         cache_write_1h: 20
+      }
+    },
+    {
+      id: "claude-fable-5-2",
+      name: "Claude Fable 5.2",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 8,
+        output: 40,
+        cache_read: 0.2,
+        cache_write: 10,
+        cache_write_1h: 16
       }
     },
     {
@@ -8636,26 +8636,6 @@ var catalog_default = {
       }
     },
     {
-      id: "stealth/crouton-alpha",
-      name: "Crouton Alpha",
-      context: 1048576,
-      vision: true,
-      efforts: [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      output: 943718,
-      cost: {
-        input: 0,
-        output: 0,
-        cache_read: 0,
-        cache_write: 0
-      }
-    },
-    {
       id: "deepseek/deepseek-v4-flash",
       name: "DeepSeek V4 Flash (latest)",
       context: 1e6,
@@ -8779,6 +8759,18 @@ var catalog_default = {
         input: 2.4,
         output: 9.6,
         cache_read: 0.048,
+        cache_write: 0
+      }
+    },
+    {
+      id: "recursive/flint-v1.0:free",
+      name: "Flint",
+      context: 262144,
+      vision: false,
+      cost: {
+        input: 0,
+        output: 0,
+        cache_read: 0,
         cache_write: 0
       }
     },
@@ -8919,6 +8911,41 @@ var catalog_default = {
         input: 2,
         output: 10,
         cache_read: 0.1,
+        cache_write: 0
+      }
+    },
+    {
+      id: "google/gemini-4-carbon",
+      name: "Gemini 4 Carbon",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high"
+      ],
+      cost: {
+        input: 2,
+        output: 10,
+        cache_read: 0.1,
+        cache_write: 0
+      }
+    },
+    {
+      id: "google/gemini-4-neon",
+      name: "Gemini 4 Neon",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      cost: {
+        input: 3,
+        output: 15,
+        cache_read: 0.15,
         cache_write: 0
       }
     },
@@ -9270,6 +9297,46 @@ var catalog_default = {
       }
     },
     {
+      id: "gpt-6.2-astra",
+      name: "GPT-6.2 Astra",
+      context: 1050000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 8,
+        output: 40,
+        cache_read: 0.4,
+        cache_write: 10,
+        cache_write_1h: 0
+      }
+    },
+    {
+      id: "gpt-6.2-sol",
+      name: "GPT-6.2 Sol",
+      context: 1050000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 2,
+        output: 10,
+        cache_read: 0.1,
+        cache_write: 2.5,
+        cache_write_1h: 0
+      }
+    },
+    {
       id: "xai/grok-4.5",
       name: "Grok 4.5",
       context: 500000,
@@ -9331,6 +9398,25 @@ var catalog_default = {
         input: 1,
         output: 4.05,
         cache_read: 0.17,
+        cache_write: 0
+      }
+    },
+    {
+      id: "thinkingmachines/inkling-2-mini",
+      name: "Inkling 2 Mini",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "off",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      cost: {
+        input: 0.075,
+        output: 0.3,
+        cache_read: 0.015,
         cache_write: 0
       }
     },
@@ -9583,6 +9669,25 @@ var catalog_default = {
         input: 1.36,
         output: 4.18,
         cache_read: 0.14,
+        cache_write: 0
+      }
+    },
+    {
+      id: "meta/muse-ember",
+      name: "Muse Ember",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 0.1,
+        output: 0.5,
+        cache_read: 0.004,
         cache_write: 0
       }
     },
@@ -9901,6 +10006,24 @@ var catalog_default = {
       }
     },
     {
+      id: "Qwen/Qwen4-Max",
+      name: "Qwen 4 Max",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "off",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      cost: {
+        input: 1.5,
+        output: 4.5,
+        cache_read: 0.075,
+        cache_write: 1.875
+      }
+    },
+    {
       id: "stepfun/Step-3.5-Flash",
       name: "Step 3.5 Flash",
       context: 262144,
@@ -9925,23 +10048,6 @@ var catalog_default = {
       }
     },
     {
-      id: "stepfun/Step-5-Preview",
-      name: "Step 5 Preview",
-      context: 1e6,
-      vision: true,
-      efforts: [
-        "low",
-        "medium",
-        "high"
-      ],
-      cost: {
-        input: 1,
-        output: 2.7,
-        cache_read: 0.05,
-        cache_write: 0
-      }
-    },
-    {
       id: "tencent/hy3-paid",
       name: "Tencent Hy3",
       context: 262144,
@@ -9951,6 +10057,39 @@ var catalog_default = {
         input: 0.14,
         output: 0.58,
         cache_read: 0.035,
+        cache_write: 0
+      }
+    },
+    {
+      id: "tencent/hy4",
+      name: "Tencent Hy4",
+      context: 1024000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high"
+      ],
+      cost: {
+        input: 0.834,
+        output: 2.501,
+        cache_read: 0.042,
+        cache_write: 0
+      }
+    },
+    {
+      id: "tencent/hy4-flash",
+      name: "Tencent Hy4 Flash",
+      context: 1024000,
+      vision: true,
+      efforts: [
+        "off",
+        "high"
+      ],
+      cost: {
+        input: 0.07,
+        output: 0.281,
+        cache_read: 0.003,
         cache_write: 0
       }
     },
