@@ -172,7 +172,7 @@ function isObject(input) {
 function isObjectKeyword(input) {
   return typeof input === "object" && input !== null || isFunction(input);
 }
-var hasProperty = /* @__PURE__ */ dual(2, (self, property) => isObjectKeyword(self) && (property in self));
+var hasProperty = /* @__PURE__ */ dual(2, (self, property) => isObjectKeyword(self) && property in self);
 function isError(input) {
   return input instanceof Error;
 }
@@ -2229,7 +2229,7 @@ var OnSuccessProto = /* @__PURE__ */ makePrimitiveProto({
     return this[args];
   }
 });
-var effectIsExit = (effect) => (ExitTypeId in effect);
+var effectIsExit = (effect) => ExitTypeId in effect;
 var flatMapEager = /* @__PURE__ */ dual(2, (self, f) => {
   if (effectIsExit(self)) {
     return self._tag === "Success" ? f(self.value) : self;
@@ -8396,11 +8396,11 @@ var Resolved = durable({
 var Event16 = { Updated: Updated12, Resolved, Definitions: inventory(Updated12, Resolved) };
 // src/catalog.json
 var catalog_default = {
-  commandCodeVersion: "1.88.5",
+  commandCodeVersion: "1.100.3",
   models: [
     {
-      id: "reflection/beam:free",
-      name: "Beam 1.0",
+      id: "reflection/beam-contributor:free",
+      name: "Beam 1.0 Contributor",
       context: 1048576,
       vision: false,
       efforts: [
@@ -8456,6 +8456,26 @@ var catalog_default = {
         cache_read: 0.25,
         cache_write: 12.5,
         cache_write_1h: 20
+      }
+    },
+    {
+      id: "claude-fable-5-2",
+      name: "Claude Fable 5.2",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 8,
+        output: 40,
+        cache_read: 0.2,
+        cache_write: 10,
+        cache_write_1h: 16
       }
     },
     {
@@ -8573,6 +8593,26 @@ var catalog_default = {
       }
     },
     {
+      id: "claude-opus-5-6",
+      name: "Claude Opus 5.6",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 4,
+        output: 20,
+        cache_read: 0.2,
+        cache_write: 5,
+        cache_write_1h: 8
+      }
+    },
+    {
       id: "claude-sonnet-4-6",
       name: "Claude Sonnet 4.6",
       context: 1e6,
@@ -8636,9 +8676,9 @@ var catalog_default = {
       }
     },
     {
-      id: "stealth/crouton-alpha",
-      name: "Crouton Alpha",
-      context: 1048576,
+      id: "claude-sonnet-5-6",
+      name: "Claude Sonnet 5.6",
+      context: 1e6,
       vision: true,
       efforts: [
         "low",
@@ -8647,7 +8687,23 @@ var catalog_default = {
         "xhigh",
         "max"
       ],
-      output: 943718,
+      cost: {
+        input: 2,
+        output: 10,
+        cache_read: 0.1,
+        cache_write: 2.5,
+        cache_write_1h: 4
+      }
+    },
+    {
+      id: "stealth/crux-alpha:free",
+      name: "Crux Alpha",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "off",
+        "high"
+      ],
       cost: {
         input: 0,
         output: 0,
@@ -8776,9 +8832,34 @@ var catalog_default = {
         "max"
       ],
       cost: {
-        input: 2.4,
-        output: 9.6,
-        cache_read: 0.048,
+        input: 1.2,
+        output: 4.8,
+        cache_read: 0.024,
+        cache_write: 0
+      }
+    },
+    {
+      id: "amazon/ergo-1.0",
+      name: "Ergo 1.0",
+      context: 1048576,
+      vision: false,
+      output: 131072,
+      cost: {
+        input: 1,
+        output: 3,
+        cache_read: 0.03,
+        cache_write: 1.25
+      }
+    },
+    {
+      id: "recursive/flint-v1.1:free",
+      name: "Flint 1.1",
+      context: 262144,
+      vision: false,
+      cost: {
+        input: 0,
+        output: 0,
+        cache_read: 0,
         cache_write: 0
       }
     },
@@ -8923,6 +9004,59 @@ var catalog_default = {
       }
     },
     {
+      id: "google/gemini-4-carbon",
+      name: "Gemini 4 Carbon",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high"
+      ],
+      cost: {
+        input: 2,
+        output: 10,
+        cache_read: 0.1,
+        cache_write: 0
+      }
+    },
+    {
+      id: "google/gemini-4-neon",
+      name: "Gemini 4 Neon",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      cost: {
+        input: 3,
+        output: 15,
+        cache_read: 0.15,
+        cache_write: 0
+      }
+    },
+    {
+      id: "google/gemini-helium",
+      name: "Gemini Helium",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      cost: {
+        input: 1.5,
+        output: 7.5,
+        cache_read: 0.075,
+        cache_write: 0
+      }
+    },
+    {
       id: "zai-org/GLM-5",
       name: "GLM-5",
       context: 200000,
@@ -9015,6 +9149,24 @@ var catalog_default = {
         input: 0.37,
         output: 1.25,
         cache_read: 0.075,
+        cache_write: 0
+      }
+    },
+    {
+      id: "zai-org/GLM-5.4",
+      name: "GLM-5.4",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "high",
+        "max"
+      ],
+      output: 128000,
+      cost: {
+        input: 1.4,
+        output: 4.4,
+        cache_read: 0.26,
         cache_write: 0
       }
     },
@@ -9270,6 +9422,66 @@ var catalog_default = {
       }
     },
     {
+      id: "gpt-6.2-astra",
+      name: "GPT-6.2 Astra",
+      context: 1050000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 8,
+        output: 40,
+        cache_read: 0.4,
+        cache_write: 10,
+        cache_write_1h: 0
+      }
+    },
+    {
+      id: "gpt-6.2-sol",
+      name: "GPT-6.2 Sol",
+      context: 1050000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 2,
+        output: 10,
+        cache_read: 0.1,
+        cache_write: 2.5,
+        cache_write_1h: 0
+      }
+    },
+    {
+      id: "gpt-6.3-astra",
+      name: "GPT-6.3 Astra",
+      context: 1050000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 8,
+        output: 40,
+        cache_read: 0.4,
+        cache_write: 10,
+        cache_write_1h: 0
+      }
+    },
+    {
       id: "xai/grok-4.5",
       name: "Grok 4.5",
       context: 500000,
@@ -9335,6 +9547,44 @@ var catalog_default = {
       }
     },
     {
+      id: "thinkingmachines/inkling-2-mini",
+      name: "Inkling 2 Mini",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "off",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      cost: {
+        input: 0.075,
+        output: 0.3,
+        cache_read: 0.015,
+        cache_write: 0
+      }
+    },
+    {
+      id: "thinkingmachines/inkling-2-small",
+      name: "Inkling 2 Small",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      output: 128000,
+      cost: {
+        input: 0.3,
+        output: 1,
+        cache_read: 0.03,
+        cache_write: 0
+      }
+    },
+    {
       id: "thinkingmachines/inkling-small",
       name: "Inkling Small",
       context: 1e6,
@@ -9356,18 +9606,6 @@ var catalog_default = {
         input: 0.6,
         output: 3,
         cache_read: 0.1,
-        cache_write: 0
-      }
-    },
-    {
-      id: "moonshotai/Kimi-K2.6",
-      name: "Kimi K2.6",
-      context: 256000,
-      vision: true,
-      cost: {
-        input: 0.95,
-        output: 4,
-        cache_read: 0.16,
         cache_write: 0
       }
     },
@@ -9484,6 +9722,10 @@ var catalog_default = {
       name: "MiMo V2.6 Flash",
       context: 1048576,
       vision: true,
+      efforts: [
+        "off",
+        "high"
+      ],
       output: 131072,
       cost: {
         input: 0.14,
@@ -9497,6 +9739,10 @@ var catalog_default = {
       name: "MiMo V2.6 Pro",
       context: 1048576,
       vision: true,
+      efforts: [
+        "off",
+        "high"
+      ],
       output: 131072,
       cost: {
         input: 0.435,
@@ -9510,6 +9756,10 @@ var catalog_default = {
       name: "MiMo V2.6 Pro UltraSpeed",
       context: 1048576,
       vision: true,
+      efforts: [
+        "off",
+        "high"
+      ],
       output: 131072,
       cost: {
         input: 4.35,
@@ -9569,6 +9819,59 @@ var catalog_default = {
       }
     },
     {
+      id: "minimax/minimax-m4",
+      name: "MiniMax M4",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 0.8,
+        output: 3.1,
+        cache_read: 0.05,
+        cache_write: 0
+      }
+    },
+    {
+      id: "mistral/mistral-5-flash",
+      name: "Mistral 5 Flash",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "low",
+        "high",
+        "max"
+      ],
+      cost: {
+        input: 0.21,
+        output: 0.6,
+        cache_read: 0.025,
+        cache_write: 0
+      }
+    },
+    {
+      id: "mistral/mistral-5-nano",
+      name: "Mistral 5 Nano",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "low",
+        "high",
+        "max"
+      ],
+      cost: {
+        input: 0.105,
+        output: 0.3,
+        cache_read: 0.0125,
+        cache_write: 0
+      }
+    },
+    {
       id: "mistral/mistral-large-4",
       name: "Mistral Large 4",
       context: 524288,
@@ -9583,6 +9886,44 @@ var catalog_default = {
         input: 1.36,
         output: 4.18,
         cache_read: 0.14,
+        cache_write: 0
+      }
+    },
+    {
+      id: "meta/muse-ember",
+      name: "Muse Ember",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 0.1,
+        output: 0.5,
+        cache_read: 0.004,
+        cache_write: 0
+      }
+    },
+    {
+      id: "meta/muse-ember-1.1",
+      name: "Muse Ember 1.1",
+      context: 1048576,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      cost: {
+        input: 0.07,
+        output: 0.35,
+        cache_read: 0.002,
         cache_write: 0
       }
     },
@@ -9623,24 +9964,6 @@ var catalog_default = {
       }
     },
     {
-      id: "meta/muse-spark-1.2-contributor",
-      name: "Muse Spark 1.2 Contributor",
-      context: 1048576,
-      vision: true,
-      efforts: [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      cost: {
-        input: 0.1,
-        output: 0.2,
-        cache_read: 0.002,
-        cache_write: 0
-      }
-    },
-    {
       id: "meta/muse-spark-1.3",
       name: "Muse Spark 1.3",
       context: 1048576,
@@ -9656,24 +9979,6 @@ var catalog_default = {
         input: 1.25,
         output: 4.25,
         cache_read: 0.15,
-        cache_write: 0
-      }
-    },
-    {
-      id: "meta/muse-spark-1.3-contributor",
-      name: "Muse Spark 1.3 Contributor",
-      context: 1048576,
-      vision: true,
-      efforts: [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      cost: {
-        input: 0.1,
-        output: 0.2,
-        cache_read: 0.002,
         cache_write: 0
       }
     },
@@ -9901,6 +10206,24 @@ var catalog_default = {
       }
     },
     {
+      id: "Qwen/Qwen4-Max",
+      name: "Qwen 4 Max",
+      context: 1e6,
+      vision: true,
+      efforts: [
+        "off",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      cost: {
+        input: 1.5,
+        output: 4.5,
+        cache_read: 0.075,
+        cache_write: 1.875
+      }
+    },
+    {
       id: "stepfun/Step-3.5-Flash",
       name: "Step 3.5 Flash",
       context: 262144,
@@ -9925,19 +10248,55 @@ var catalog_default = {
       }
     },
     {
-      id: "stepfun/Step-5-Preview",
-      name: "Step 5 Preview",
+      id: "stepfun/Step-5",
+      name: "Step 5",
       context: 1e6,
       vision: true,
       efforts: [
         "low",
         "medium",
-        "high"
+        "high",
+        "xhigh",
+        "max"
       ],
       cost: {
         input: 1,
         output: 2.7,
-        cache_read: 0.05,
+        cache_read: 0.1,
+        cache_write: 0
+      }
+    },
+    {
+      id: "subquadratic/subq-savant-1.4",
+      name: "SubQ Savant 1.4",
+      context: 4194304,
+      vision: true,
+      efforts: [
+        "low",
+        "high",
+        "max"
+      ],
+      cost: {
+        input: 0.1,
+        output: 0.5,
+        cache_read: 0.01,
+        cache_write: 0
+      }
+    },
+    {
+      id: "subquadratic/subq-savant-1.5",
+      name: "SubQ Savant 1.5",
+      context: 4194304,
+      vision: true,
+      efforts: [
+        "low",
+        "high",
+        "max"
+      ],
+      cost: {
+        input: 0.1,
+        output: 0.5,
+        cache_read: 0.01,
         cache_write: 0
       }
     },
@@ -9951,6 +10310,39 @@ var catalog_default = {
         input: 0.14,
         output: 0.58,
         cache_read: 0.035,
+        cache_write: 0
+      }
+    },
+    {
+      id: "tencent/hy4",
+      name: "Tencent Hy4",
+      context: 1024000,
+      vision: true,
+      efforts: [
+        "low",
+        "medium",
+        "high"
+      ],
+      cost: {
+        input: 0.834,
+        output: 2.501,
+        cache_read: 0.042,
+        cache_write: 0
+      }
+    },
+    {
+      id: "tencent/hy4-flash",
+      name: "Tencent Hy4 Flash",
+      context: 1024000,
+      vision: true,
+      efforts: [
+        "off",
+        "high"
+      ],
+      cost: {
+        input: 0.07,
+        output: 0.281,
+        cache_read: 0.003,
         cache_write: 0
       }
     },
@@ -10183,7 +10575,7 @@ async function fetchLiveModels() {
     return null;
   }
 }
-var src_default = define({
+var index_default = define({
   id: "commandcode",
   async setup(ctx) {
     const integrationID = ID4.make(PROVIDER_ID);
@@ -10256,5 +10648,5 @@ var src_default = define({
   }
 });
 export {
-  src_default as default
+  index_default as default
 };
